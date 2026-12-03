@@ -108,6 +108,19 @@ already flagged internally in `docs/dataset_registry.csv` as a known mislabel; n
 both places. Also fixed a stray-space typo, "RNA- seq", in Table 4 to match "RNA-seq" used
 everywhere else.
 
+**Updated 2026-12-03 (seventh pass, SenMayo sensitivity-check reproducibility):** the script and
+reference file that `docs/METHODS.md` cites for the real-MSigDB-SenMayo sensitivity check
+(`verify_real_senmayo_composite.py`, `senmayo-reference-map.csv`) had been run ad hoc outside the
+repo and were never committed, so the disclosed r=0.638/r=0.133 comparison was not reproducible
+from repo contents. Recovered the reference file and rewrote the script; rerunning it confirms
+both numbers exactly (r=0.1333, p=0.383 for the literal MSigDB list; r=0.6381, p<0.00001 for the
+corrected/de-duped curated panel) and additionally clarifies that the manuscript's own primary
+r=0.576 for this composite was computed under the panel's pre-dedup state (108 genes matched) and
+has been kept as the frozen, already-reviewed number — the dedup only strengthens this particular
+correlation (0.576 → 0.638), with no sign or significance change, so nothing in the manuscript's
+reported results needs to change. See `docs/METHODS.md` (Gene Panel section) for the full
+reconciliation and `results/tables/stat_senmayo_literal_vs_curated.csv` for all four variants.
+
 SenMayo 125-gene panel directly matched in 8
 Phase 1 datasets (GSE228066, GSE326777, GSE139358, GSE163121, GSE262846, GSE174188, GSE182825,
 GSE200306 — updated 2026-12-03 to include GSE200306, which matches directly once scored from its

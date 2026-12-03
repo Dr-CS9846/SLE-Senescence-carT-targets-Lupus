@@ -1,0 +1,5 @@
+variant,r,p,n_genes_used
+manuscript_primary_stored_score,0.5764,3.4e-05,
+curated_panel_current_deduped_fresh,0.6381,2e-06,112.0
+curated_panel_v1_pre_dedup,0.5764,3.4e-05,108.0
+literal_msigdb_senmayo,0.1333,0.382573,115.0

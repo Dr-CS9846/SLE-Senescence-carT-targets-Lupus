@@ -99,7 +99,13 @@ swapped for 6 new, non-overlapping senescence genes (GLB1, LMNB1, IGF1, CCL2, SE
 giving 125 unique genes with zero duplication. Impact on existing results was spot-checked on
 GSE228066/GSE139358/GSE182825: correlations stay the same or get slightly stronger, no sign or
 significance flips except one borderline case (GSE182825 CD44: p=0.060 → p=0.045), disclosed
-honestly. The panel spans 7 functional categories:
+honestly. For full transparency: the manuscript's own primary-analysis number for the combined
+CD38+CD44+CSPG4 score on GSE228066 (r=0.576, reported in Results/Discussion) was computed under
+the panel's pre-dedup state (108 genes directly matched) and has been kept as-is rather than
+silently substituted, since it is the frozen result reviewers have already seen. Recomputing the
+same combined score against the corrected, de-duped panel (112 genes directly matched; see
+`verify_real_senmayo_composite.py`) gives r=0.638 — stronger, not weaker, and no change in sign or
+significance — so the dedup only reinforces the manuscript's conclusion. The panel spans 7 functional categories:
 
 - Canonical cell-cycle arrest (CDKN2A, CDKN1A, TP53, RB1, etc.)
 - SASP (IL6, CXCL8, MMP3, MMP9, TNF, SERPINE1, IGFBP7, etc.)
