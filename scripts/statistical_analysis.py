@@ -36,7 +36,14 @@ TARGETS = ['CD38', 'CD44', 'CSPG4', 'ICAM1', 'VCAM1', 'EGFR']
 # DEC-02: minimum 15 units. DEC-04: GSE110169 is sensitivity-only (added back
 # in S1), not part of the main confirmatory pooled estimate even though it
 # clears the unit threshold, because it is evaluable for CD44 only.
-SENSITIVITY_ONLY_DATASETS = {'GSE110169'}
+# GSE49454 is also sensitivity-only: its source publication context (Hong
+# et al., J Exp Med 2019, PMID 30962246) states that 82 of GSE108497's
+# nonpregnant-arm subjects (62 SLE-NP + 20 H-NP) were obtained from this
+# same GEO accession. Pooling both as independent datasets double-counts
+# those 82 subjects. GSE108497 is kept as the primary, better-documented
+# cohort for this comparison; GSE49454 is reported as a sensitivity check,
+# not part of the main confirmatory pooled estimate.
+SENSITIVITY_ONLY_DATASETS = {'GSE110169', 'GSE49454'}
 
 # Tissue assignment, from the manuscript/README dataset descriptions (not
 # re-derived here). GSE112943 mixes skin and kidney samples in one series

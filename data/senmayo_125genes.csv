@@ -32,7 +32,7 @@ CHEK2,Checkpoint,Literature
 TP53BP1,p53 Pathway,Literature
 MDM2,p53 Regulator,Literature
 JNK1,Stress Pathway,Literature
-p38,Stress Pathway,Literature
+CDKN1B,CDK Inhibitor,Literature
 ERK1,MAPK Pathway,Literature
 MAPK14,Stress Kinase,Literature
 NFKB1,Inflammation,Literature
@@ -64,7 +64,7 @@ ANGPT4,Angiogenic Factor,Literature
 EDN1,Vasoconstrictor,Literature
 NOS3,Vasodilation,Literature
 PGF,Growth Factor,Literature
-PLGF,Growth Factor,Literature
+LMNB1,Nuclear Envelope,Literature
 MMP2,Proteinase,Literature
 MMP1,Proteinase,Literature
 MMP10,Proteinase,Literature
@@ -91,13 +91,13 @@ HSP90AA1,Heat Shock,Literature
 DNAJA1,Chaperone,Literature
 HSPA4,Chaperone,Literature
 BAG1,Stress Response,Literature
-CHOP,Stress Response,Literature
+IGF1,Growth Factor,Literature
 DDIT3,ER Stress,Literature
 ATF3,ER Stress,Literature
 ATF4,ER Stress,Literature
 XBP1,ER Stress,Literature
 NFKBIA,NF-kB Inhibitor,Literature
-PTEN,Phosphatase,Literature
+GLB1,Senescence Marker,Literature
 PP2A,Phosphatase,Literature
 DUSP1,Phosphatase,Literature
 FOXO3,Transcription,Literature
@@ -120,7 +120,7 @@ SERPINA1,Protease Inhibitor,Literature
 SERPINB2,Protease Inhibitor,Literature
 SERPINC1,Protease Inhibitor,Literature
 SERPINE2,Protease Inhibitor,Literature
-PAI2,Protease Inhibitor,Literature
-COX2,Inflammation,Literature
+SERPINA3,Protease Inhibitor,Literature
+CCL2,SASP,Coppé et al. 2010
 PTGS2,Inflammation,Literature
 CRP,Inflammation,Literature

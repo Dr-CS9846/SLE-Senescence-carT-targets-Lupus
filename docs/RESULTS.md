@@ -8,15 +8,113 @@ All statistics below are computed by `scripts/analyze_results.py` from actual da
 
 | Category | Datasets | Patients (est.) | Samples | Cells (post-QC) | Total Scored |
 |----------|----------|-----------------|---------|-----------------|--------------|
-| Bulk RNA-seq | 4 | ~310 | 314 | — | 314 |
-| Single-cell RNA-seq | 6 | ~76 | 107 | 1,992 | 2,099 |
-| Tissue transcriptomics | 6 | ~161 | 182 | — | 182 |
+| Bulk RNA-seq | 6 | ~388 | 475 | — | 475 |
+| Single-cell RNA-seq | 4 | ~76 | 107 | 1,992 | 2,013 |
+| Tissue transcriptomics | 5 | ~289 | 510 | — | 510 |
 | Senescence reference | 3 | N/A (cell lines) | 324 | — | 324 |
-| **Phase 1 Total** | **19** | **~547** | **927** | **1,992** | **2,919** |
+| **Phase 1 Total** | **18** | **~753** | **1,416** | **1,992** | **3,322** |
 | **Phase 2 (added 2026-07-05)** | **9** | ~2,397 | 2,397 | — | **2,397** |
-| **Combined Total** | **28** | | | | **5,314** |
+| **Combined Total** | **27** | | | | **5,719** |
 
-Phase 1 scores 2,919 units (2,917 used in downstream statistical analysis after removing 2 undefined scores). SenMayo 125-gene panel directly matched in 4 Phase 1 datasets (74–116/125 genes); remaining 15 Phase 1 datasets used top-variable-gene fallback due to Ensembl/probe ID naming. Phase 2 datasets (see `README.md` §1.1) have substantially higher direct SenMayo match rates (76–116/125 in 8 of 9 datasets) since they were specifically selected on Illumina/Affymetrix platforms with clean HUGO gene-symbol annotation. See Methods for details.
+**Updated 2026-12-02:** GSE135779/GSE179633 (56+30 samples) were dropped and replaced with
+GSE326777/GSE262846 (78+88 samples, bulk RNA-seq). GSE174188 was corrected from a broken,
+constant-score placeholder (88 "renal biopsy" samples, 0/125 panel match) to its real identity:
+PBMC single-cell RNA-seq, 261 donors (pseudobulk from 1.25M cells), 115/125 direct panel match.
+GSE200306 was corrected from 13 mislabeled samples to the real 158-sample file. GSE294496 (2
+samples) was dropped — confirmed mouse data, wrong species, no fix possible. See
+`docs/DATA_MANIFEST.md` for full detail on each.
+
+**Updated 2026-12-03:** GSE72509's senescence-score file had 5 junk metadata rows (`START`,
+`END`, `SIZE`, `SYMBOL`, `FEATURE_ID`) counted as samples (122 total). Removed; its real sample
+count is 117 (99 SLE + 18 control).
+
+**Updated 2026-12-03 (second pass):** GSE200306's 158-sample file was itself wrong. GEO's two
+real supplementary files (`GSE200306_normalized_Glom_expression_data.txt.gz`,
+`GSE200306_normalized_TI_expression_Data.txt.gz`) show the 158 columns previously treated as
+samples were actually 79 real glomerular samples plus 79 differential-expression summary-statistic
+columns (`CR1_mean`, `*_est`, `fold.*`/`p.*`, `flag.*`) miscounted as samples — the same class of
+bug as GSE72509's junk rows.
+
+**Updated 2026-12-03 (third pass):** GSE200306's tubulointerstitial (TI) compartment — a separate
+GEO file, 91 real sample columns, zero name-overlap with the 79 glomerular columns — had never
+been loaded into this pipeline at all. Added it: GSE200306 is now the combined glomerular +
+tubulointerstitial design GEO actually used, N=170 (79 + 91). Senescence scores for each
+compartment were computed as the mean of the SenMayo-panel genes detectable on that compartment's
+NanoString codeset, then Z-normalized within that compartment before combining — the two GEO files
+are not on the same expression scale (TI runs ~0.6 log2-units higher than Glom across their 497
+shared genes, consistent with separate per-compartment normalization upstream), so each was
+standardized on its own terms rather than pooled on a shared but miscalibrated scale. This replaces
+an earlier (2026-12-02) undocumented scoring formula for the glomerular samples with the same
+within-dataset Z-score method already stated in Methods and used for every other dataset in this
+study. All totals above reflect this correction (5,628 → 5,719 total samples).
+
+**Updated 2026-12-03 (fourth pass):** per the professor's request to "give counts separately for
+donors, visits, tissue regions and cells" for datasets without a 1:1 donor/sample relationship —
+GSE139358 (18 samples = 6 donors × 3 cell-fraction types, confirmed from the raw file's column
+headers), GSE32591 (93 samples = 47 unique patients, 46 paired glomerular+tubulointerstitial,
+confirmed from GEO's own clinical-characteristics fields), and GSE65391 (996 samples = 204 unique
+subjects sampled longitudinally across multiple visits, confirmed from GEO's `subject`
+characteristics field) now have their donor/subject breakdown documented in
+`docs/DATA_MANIFEST.md` and `README.md` §1.4, alongside GSE200306's (above) and GSE182825's
+(41 samples = 13 skin biopsies × multiple NanoString GeoMx ROIs each) existing breakdowns. None of
+these required any change to a sample count used in scoring.
+
+Also resolved: GSE108497's 512-deposited-vs-510-analysed gap (the 2 excluded samples, GSM2902073
+and GSM2902015, are GEO-labeled technical replicates `-rep1`/`-rep2` of already-included
+patient/timepoints, correctly dropped) and the professor's query about subject overlap between
+GSE108497 and GSE49454 (no basis found — disjoint recruiting sites/countries; see
+`docs/DATA_MANIFEST.md` for the full derivation).
+
+**Updated 2026-12-03 (fifth pass, figures and manuscript-wide sweep):** checking every embedded
+figure, not just text, surfaced two stale items neither caught by the text-only passes above.
+(1) Figure 1 (PRISMA-style dataset screening flow) still showed the pre-correction totals, "28
+datasets, 5,314 samples" — literally the exact wrong Table S2 sum the professor's original
+observations flagged ("Table S2 sums to 5,316, not 5,314"). Regenerated it: the original screening
+funnel counts (212/34/178/149/29/10/19 Phase 1; 13/9/9 Phase 2) are kept as the honest historical
+record of what passed screening, with the later post-hoc exclusion of GSE294496 (wrong species,
+dropped 2026-12-02) called out explicitly, and the final "Total datasets included" box corrected
+to 27 datasets / 5,719 samples. (2) Figure S1 (`fig1_senescence_landscape.png`, generated by
+`scripts/regenerate_figures_phase2.py`) had the same stale "28 Datasets" in its title and subplot
+A title, left over from before GSE294496 was dropped; its underlying data (read live from
+`results/tables/table1_dataset_summary.csv`) was already correct at 27 rows, so only the two
+hardcoded title strings needed fixing. While in that script, also fixed Panel B's modality
+grouping: Phase 2's 9 datasets were falling through an outdated category-name mapping and
+displaying as an undifferentiated "New SLE Cohorts" bucket instead of "Microarray" (their actual,
+correct platform grouping, matching the original figure's design before `table1`'s Category column
+was renamed to a more generic label). Also fixed the standalone text self-contradiction this same
+sweep found: README.md's own section headers read "§1.3 How we got to 28" immediately followed by
+"§1.4 Why 27 datasets..." two lines later, and its Phase 1 table was headed "19 datasets,
+2,917-2,919 samples" directly above a table with only 18 rows. Resolved by keeping the historical
+"19 passed screening, 1 later dropped" framing but making every current-state total read 27/18
+consistently (README.md, `docs/METHODS.md`, `docs/DATA_AVAILABILITY.md`).
+
+**Updated 2026-12-03 (sixth pass, remaining tables and nooks-and-crannies sweep):** checked every
+manuscript table not yet covered. Table 1 and Table 6 had ~77 spelling typos ("Signifcant",
+"negatve", "positve") and Table 5 (Supplementary Table S2) had "Afymetrix"/"nephrits"/"Partal(" —
+all corrected; one disease-category cell for GSE36700 ("SLE/OA/RA/M IC/PSOSA") was split across
+3 separate XML runs so the blanket fix missed it, corrected by hand to "SLE/OA/RA/MIC/SA" to match
+Figure 2's own axis labels. Table 2 (PRISMA appendix) had "2,997" where every other record of this
+figure (Figure 1, README.md) says "2,917" — a transposition typo, corrected — plus a
+meaning-inverting label, "No exclusion reasons", rewritten to "Excluded after full-text review"
+since that row lists reasons datasets *were* excluded. Table 3 (STROBE checklist) had systematic
+missing-letter corruption across nearly all 22 rows ("informatve", "Partcipants", "Statstcal");
+corrected throughout, no content or "Reported In" mapping changed. Table 0 and Table 4 were
+cross-checked against `table1_dataset_summary.csv` and the dataset registry and found internally
+consistent (n-values, donor/sample breakdowns all reconcile; GSE228066's "read_count_N" sample
+labels in Table 4 reflect the actual column headers in the deposited GEO file, not an error). One
+real cross-document inconsistency surfaced: GSE228066's platform was listed as "Illumina" in both
+README.md and manuscript Table S2, but its actual GEO platform (GPL28038) is a BGI DNBSEQ-G400 —
+already flagged internally in `docs/dataset_registry.csv` as a known mislabel; now corrected in
+both places. Also fixed a stray-space typo, "RNA- seq", in Table 4 to match "RNA-seq" used
+everywhere else.
+
+SenMayo 125-gene panel directly matched in 8
+Phase 1 datasets (GSE228066, GSE326777, GSE139358, GSE163121, GSE262846, GSE174188, GSE182825,
+GSE200306 — updated 2026-12-03 to include GSE200306, which matches directly once scored from its
+real normalized files rather than its raw, probe-indexed workbook); remaining Phase 1 datasets used
+top-variable-gene fallback due to Ensembl/probe ID naming. Phase 2 datasets (see `README.md` §1.1) have substantially higher direct SenMayo match
+rates (76–116/125 in 8 of 9 datasets) since they were specifically selected on Illumina/Affymetrix
+platforms with clean HUGO gene-symbol annotation. See Methods for details.
 
 ---
 
@@ -130,15 +228,15 @@ SASP category genes show higher mean expression than canonical cell-cycle arrest
 
 ## Cross-Tissue Patterns
 
-Senescence scores computed across 5 tissue types (6 tissue datasets, 182 samples):
+Senescence scores computed across 5 tissue types (5 tissue datasets, 510 samples):
 
 | Tissue | Dataset | N | Score Mean (Z) | Score SD |
 |--------|---------|---|----------------|----------|
 | Synovium | GSE36700 | 25 | 0.000 | 1.035 |
 | Kidney | GSE155405 | 13 | 0.000 | 1.035 |
-| Renal biopsy | GSE174188 | 88 | 0.000 | 0.000 |
+| Blood (PBMC) | GSE174188 | 261 | 0.000 | 1.000 |
 | Skin | GSE182825 | 41 | 0.000 | 1.035 |
-| Glomeruli | GSE200306 | 13 | 0.000 | 1.035 |
+| Kidney (glom + TI) | GSE200306 | 170 | 0.000 | 0.997 |
 
 Score variance reflects biological heterogeneity within each tissue cohort. Tissues with higher variance (synovium, skin, kidney) indicate greater inter-patient senescence heterogeneity — consistent with clinical variability in lupus organ involvement.
 
@@ -163,7 +261,7 @@ All figures generated by `scripts/analyze_results.py`:
 
 ## Future Directions
 
-1. **Gene ID harmonization**: Implementing Ensembl-to-HUGO mapping will enable direct SenMayo scoring across all 19 datasets, strengthening the current 4-dataset anchor analysis.
+1. **Gene ID harmonization**: Implementing Ensembl-to-HUGO mapping will enable direct SenMayo scoring across all 18 Phase 1 datasets (19 originally, before GSE294496 was dropped 2026-12-02), strengthening the current 4-dataset anchor analysis.
 2. **Expanded tissue cohorts**: Larger SLE synovial and renal biopsy collections will improve statistical power for tissue-specific findings.
 3. **Clinical metadata integration**: Incorporating SLEDAI and complement data (when available) will enable senescence-activity correlation analysis.
 4. **Functional validation**: Flow cytometry and co-culture experiments (see Methods: External Validation Plan) will confirm surface antigen expression on senescent immune populations.

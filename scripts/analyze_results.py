@@ -631,9 +631,9 @@ def fig7_tissue_heatmap():
     tissue_datasets = {
         'GSE36700\n(Synovium)': '3_Tissue_Expansion/GSE36700',
         'GSE155405\n(Kidney)': '3_Tissue_Expansion/GSE155405',
-        'GSE174188\n(Renal)': '3_Tissue_Expansion/GSE174188',
+        'GSE174188\n(Blood PBMC)': '3_Tissue_Expansion/GSE174188',
         'GSE182825\n(Skin)': '3_Tissue_Expansion/GSE182825',
-        'GSE200306\n(Glomeruli)': '3_Tissue_Expansion/GSE200306',
+        'GSE200306\n(Kidney)': '3_Tissue_Expansion/GSE200306',
     }
 
     tissue_stats = {}
@@ -686,7 +686,7 @@ def fig7_tissue_heatmap():
             if len(s1) >= 2 and len(s2) >= 2:
                 _, p = stats.mannwhitneyu(s1, s2, alternative='two-sided')
                 pairs.append({
-                    'Pair': f"{tissue_labels[i][:10]} vs\n{tissue_labels[j][:10]}",
+                    'Pair': f"{tissue_labels[i].split(chr(10))[0]} vs\n{tissue_labels[j].split(chr(10))[0]}",
                     'p_value': p,
                     'neg_log10p': -np.log10(max(p, 1e-10)),
                 })

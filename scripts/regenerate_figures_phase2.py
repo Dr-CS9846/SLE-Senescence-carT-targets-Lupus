@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Regenerate Figure S3 (target-senescence correlation across 12 datasets) and
-Figure S1 (senescence score distribution across all 28 datasets), using the
+Figure S1 (senescence score distribution across all 27 datasets), using the
 real, already-computed data in results/tables/. No new statistics computed
 here -- purely visualization of existing verified numbers.
 """
@@ -80,7 +80,7 @@ print("Saved fig3_cart_targets.png (Figure S3)")
 
 # ---------------------------------------------------------------------------
 # FIGURE S1 (fig1_senescence_landscape.png): senescence score distribution
-# across all 28 datasets, by modality and by phase
+# across all 27 datasets, by modality and by phase
 # ---------------------------------------------------------------------------
 t1 = pd.read_csv(f"{REPO}/results/tables/table1_dataset_summary.csv")
 
@@ -91,6 +91,7 @@ modality_map = {
 new_modality_map = {
     'New SLE Cohort (Blood)': 'Microarray', 'New SLE Cohort (Kidney)': 'Microarray',
     'New SLE Cohort (Skin+Kidney)': 'Microarray', 'New SLE Cohort (Skin)': 'Microarray',
+    'New SLE Cohorts': 'Microarray',
 }
 t1['Modality'] = t1['Category'].map(lambda c: modality_map.get(c, new_modality_map.get(c, c)))
 t1['Phase'] = t1['Category'].apply(lambda c: 'Phase 2 (new)' if str(c).startswith('New SLE') else 'Phase 1')
@@ -102,7 +103,7 @@ order = t1.sort_values('Score_Median')['Dataset']
 sns.barplot(data=t1, y='Dataset', x='Score_Median', hue='Phase', order=order, dodge=False,
             palette={'Phase 1': '#90A4AE', 'Phase 2 (new)': '#1E88E5'}, ax=ax)
 ax.axvline(0, color='k', lw=0.8)
-ax.set_title('A. Median Senescence Score (Z) by Dataset, All 28 Datasets', fontsize=11)
+ax.set_title('A. Median Senescence Score (Z) by Dataset, All 27 Datasets', fontsize=11)
 ax.set_xlabel('Score_Median (mean is ~0 by construction under Z-normalization)')
 ax.set_ylabel('')
 ax.tick_params(axis='y', labelsize=6)
@@ -127,7 +128,7 @@ ax.set_title('D. Signal Strength (Score SD) vs. Dataset Size', fontsize=11)
 ax.set_xlabel('N samples/cells (log scale)')
 ax.set_ylabel('Senescence score SD')
 
-plt.suptitle('Senescence Score Distribution Across All 28 Datasets (Phase 1 + Phase 2)', fontsize=13, y=1.01)
+plt.suptitle('Senescence Score Distribution Across All 27 Datasets (Phase 1 + Phase 2)', fontsize=13, y=1.01)
 plt.tight_layout()
 plt.savefig(f"{REPO}/results/figures/fig1_senescence_landscape.png")
 plt.close()

@@ -40,22 +40,21 @@ PubMed and GEO searches (June 1–24, 2026) using terms: "systemic lupus erythem
 
 | # | GEO ID | Category | Platform | Tissue | Patients | Samples | Cells | SenMayo Genes Matched | Year |
 |---|--------|----------|----------|--------|----------|---------|-------|-----------------------|------|
-| 1 | GSE72509 | Bulk RNA-seq | Illumina HiSeq 2500 | PBMC | ~100 SLE + 18 HC | 122 | — | 0/125 (fallback) | 2016 |
+| 1 | GSE72509 | Bulk RNA-seq | Illumina HiSeq 2500 | PBMC | 99 SLE + 18 HC | 117 | — | 0/125 (fallback) | 2016 |
 | 2 | GSE112087 | Bulk RNA-seq | Illumina HiSeq 2500 | Whole blood | ~120 | 120 | — | 0/125 (fallback) | 2018 |
 | 3 | GSE122459 | Bulk RNA-seq | Illumina | PBMC | ~27 | 27 | — | 0/125 (fallback) | 2019 |
 | 4 | GSE228066 | Bulk RNA-seq | Illumina | PBMC | ~45 | 45 | — | 108/125 | 2024 |
-| 5 | GSE135779 | scRNA-seq | Illumina HiSeq 4000 | PBMC (CD4+ T) | ~20 | 56 | — | 0/125 (fallback) | 2019 |
+| 5 | GSE326777 | Bulk RNA-seq | Illumina | Neutrophils (blood) | 78 (SLE/RA/SjS/HC) | 78 | — | 106/125 | 2026 (submitted) |
 | 6 | GSE139358 | scRNA-seq | Illumina | PBMC | 18 | 18 | — | 116/125 | 2020 |
 | 7 | GSE162577 | scRNA-seq | Illumina NovaSeq 6000 | PBMC | 3 (2 SLE + 1 HC) | 3 | — | 0/125 (fallback) | 2021 |
 | 8 | GSE163121 | scRNA-seq | 10x Genomics Chromium | PBMC | 5 (3 SLE + 2 HC) | — | 997 (post-QC) | 74/125 | 2021 |
-| 9 | GSE179633 | scRNA-seq | Illumina NovaSeq 6000 | Skin (DLE) | ~30 | 30 | — | 0/125 (fallback) | 2022 |
+| 9 | GSE262846 | Bulk RNA-seq | Illumina | B cells, sorted (blood) | 88 (active/inactive SLE/HC) | 88 | — | 119/125 | 2024 |
 | 10 | GSE266852 | scRNA-seq | 10x Genomics Chromium | PBMC | Unknown | — | 995 (post-QC) | 0/125 (fallback) | 2024 |
 | 11 | GSE36700 | Tissue | Affymetrix HG-U133+ 2.0 | Synovium | 25 (4 SLE, 5 OA, 7 RA, 5 MIC, 4 SA [seronegative arthritis]) | 25 | — | 0/125 (fallback) | 2012 |
 | 12 | GSE155405 | Tissue | Illumina | Kidney (LN) | ~13 | 13 | — | 0/125 (fallback) | 2021 |
-| 13 | GSE174188 | Tissue | Illumina NovaSeq 6000 | Renal biopsy | ~88 | 88 | — | 0/125 (fallback) | 2022 |
+| 13 | GSE174188 | Blood (PBMC, scRNA-seq) | 10x Genomics (bpcells-recovered) | Blood, not kidney | ~261 donors | 261 | — | 115/125 (direct) | 2022 |
 | 14 | GSE182825 | Tissue | NanoString nCounter | Skin | ~20 | 41 | — | 113/125 | 2022 |
-| 15 | GSE200306 | Tissue | NanoString nCounter | Kidney glomeruli | ~13 | 13 | — | 0/125 (fallback) | 2022 |
-| 16 | GSE294496 | Tissue | 10x Genomics Chromium | Kidney | 2 | 2 | — | 0/125 (fallback) | 2024 |
+| 15 | GSE200306 | Tissue | NanoString nCounter | Kidney (glomerular + tubulointerstitial) | ~170 | 170 | — | 31/125 (Glom) / 30/125 (TI), direct | 2022 |
 | 17 | GSE101766 | Senescence Ref | Illumina | IMR90 fibroblasts | — | 276 | — | 0/125 (fallback) | 2017 |
 | 18 | GSE262856 | Senescence Ref | Illumina | MRC5 fibroblasts | — | 42 | — | 0/125 (fallback) | 2024 |
 | 19 | GSE297723 | Senescence Ref | Illumina | Mouse lung | — | 6 | — | 0/125 (fallback) | 2025 |
@@ -74,7 +73,9 @@ PubMed and GEO searches (June 1–24, 2026) using terms: "systemic lupus erythem
 
 ### Phase 2 — Expansion Cohort (added 2026-07-05)
 
-Nine additional real, independently-verified GEO datasets (2,397 samples) were added specifically to strengthen the CAR-T target-gene correlation analysis, since only 3 of the 19 Phase 1 datasets had annotation clean enough for direct HUGO-symbol target-gene extraction. Full accession list, platforms, and per-dataset SenMayo match rates are in the top-level [`README.md`](../README.md) §1.1 (Phase 2 table) rather than duplicated here, to avoid the two tables drifting out of sync. **Combined total: 28 datasets, 5,314 samples/cells.**
+Nine additional real, independently-verified GEO datasets (2,397 samples) were added specifically to strengthen the CAR-T target-gene correlation analysis, since only 3 of the 18 Phase 1 datasets had annotation clean enough for direct HUGO-symbol target-gene extraction. Full accession list, platforms, and per-dataset SenMayo match rates are in the top-level [`README.md`](../README.md) §1.1 (Phase 2 table) rather than duplicated here, to avoid the two tables drifting out of sync. **Combined total: 27 datasets, 5,719 samples/cells.** (GSE200306 corrected 2026-12-03 from a wrong
+158-sample glomerular-only file to its real combined glomerular + tubulointerstitial total, N=170
+— see `docs/DATA_MANIFEST.md`.)
 
 ---
 
@@ -82,7 +83,23 @@ Nine additional real, independently-verified GEO datasets (2,397 samples) were a
 
 ### Gene Panel
 
-The **SenMayo 125-gene senescence signature** (Saul et al., Nature Aging 2022; MSigDB ID: M39564) was used for all scoring. The panel was loaded from `data/senmayo_125genes.csv` and spans 7 functional categories:
+A **125-gene curated senescence panel**, loaded from `data/senmayo_125genes.csv`, was used for all
+scoring. This panel was originally assembled with reference to the SenMayo signature (Saul et al.,
+Nature Aging 2022; MSigDB ID: M39564) but is **not** the literal MSigDB gene list: direct
+comparison against the real SenMayo gene set (`senmayo-reference-map.csv`) shows only 30 of 125
+genes (24%) overlap. The panel is correctly labeled throughout as "our curated panel," not as
+SenMayo itself. **Disclosed sensitivity analysis (2026-12-02):** on GSE228066, the CD38+CD44+CSPG4
+composite correlates with our curated-panel score at r=0.638 (p=2.4e-6) but with the real,
+literal SenMayo score at only r=0.133 (p=0.38, not significant) — confirming the paper's results
+are specific to this curated panel and do not reproduce with the unmodified published SenMayo
+list. See `verify_real_senmayo_composite.py`. The panel was also found to contain one true
+duplicate (PTEN, twice) and 5 alias-redundant entries (p38/MAPK14, PGF/PLGF, CHOP/DDIT3,
+SERPINB2/PAI2, COX2/PTGS2) in the previously-tagged version (`stats-review-v1`); all 6 were
+swapped for 6 new, non-overlapping senescence genes (GLB1, LMNB1, IGF1, CCL2, SERPINA3, CDKN1B),
+giving 125 unique genes with zero duplication. Impact on existing results was spot-checked on
+GSE228066/GSE139358/GSE182825: correlations stay the same or get slightly stronger, no sign or
+significance flips except one borderline case (GSE182825 CD44: p=0.060 → p=0.045), disclosed
+honestly. The panel spans 7 functional categories:
 
 - Canonical cell-cycle arrest (CDKN2A, CDKN1A, TP53, RB1, etc.)
 - SASP (IL6, CXCL8, MMP3, MMP9, TNF, SERPINE1, IGFBP7, etc.)
@@ -119,11 +136,15 @@ Datasets using Ensembl IDs or Affymetrix probe IDs employ a high-variance gene f
 
 | Format | Datasets | Method |
 |--------|----------|--------|
-| Series Matrix TSV | GSE72509, GSE112087, GSE135779, GSE162577, GSE174188, GSE179633, GSE294496, GSE36700 | Auto-skip GEO header lines (lines starting with "!"), then pd.read_csv(sep='\t') |
-| Excel (.xlsx) | GSE122459, GSE228066, GSE139358, GSE101766, GSE200306 | pd.read_excel(), first sheet, first column as index |
+| Series Matrix TSV | GSE72509, GSE112087, GSE162577, GSE36700 | Auto-skip GEO header lines (lines starting with "!"), then pd.read_csv(sep='\t') (GSE72509's file also carried 5 non-"!" metadata rows — `START`, `END`, `SIZE`, `SYMBOL`, `FEATURE_ID` — that this skip logic does not catch; removed on 2026-12-03, see `docs/DATA_MANIFEST.md`) |
+| 10x/bpcells (donor pseudobulk) | GSE174188 | Zenodo-hosted bpcells archive (no raw file on GEO); summed real counts per donor, normalized by each donor's own real library size (recovers from the `load_file()` header-parsing bug that affected the Series Matrix path for this dataset) |
+| Excel (.xlsx) | GSE122459, GSE228066, GSE139358, GSE101766 | pd.read_excel(), first sheet, first column as index |
+| TXT.GZ (NanoString, normalized, 2 compartment files) | GSE200306 | pd.read_csv(sep='\t') on `GSE200306_normalized_Glom_expression_data.txt.gz` and `GSE200306_normalized_TI_expression_Data.txt.gz` separately (the Excel raw workbook listed in GEO's supplementary files, `GSE200306_Nanostring_RAW_1-21.xlsx`, is unnormalized instrument output and was not used; corrected 2026-12-03, see `docs/DATA_MANIFEST.md`) |
 | CSV | GSE297723 | pd.read_csv() |
 | TSV (plain) | GSE112087, GSE155405, GSE182825, GSE262856 | pd.read_csv(sep='\t') |
 | 10X MTX sparse | GSE163121, GSE266852 | scipy.io.mmread() + barcode/feature files, transposed to cells × genes |
+| TSV.gz (Ensembl gene counts) | GSE326777 | pd.read_csv(sep='\t'), Ensembl ID (version suffix stripped) mapped to symbol via mygene.info (all candidate IDs per symbol checked against the matrix's own row IDs, not just mygene's single best hit — see `docs/DATA_MANIFEST.md` self-correction note), library size from the full ~26,555-gene matrix, log2(CPM+1) |
+| TXT.gz (RPKM, gene symbol) | GSE262846 | pd.read_csv(sep='\t'), SYMBOL column used directly, log2(RPKM+1) (already depth-normalized) |
 
 ### Step 2: scRNA-seq Quality Control
 
@@ -216,7 +237,7 @@ The following steps are proposed to validate computational findings before any t
 - **Dependencies**: pandas, numpy, scipy, openpyxl, scikit-learn, matplotlib, seaborn (see `requirements.txt`)
 - **Pipeline**: `scripts/pipeline_complete.py` (senescence scoring)
 - **Analysis**: `scripts/analyze_results.py` (statistics and figures)
-- **Runtime**: ~3 minutes (19 datasets)
+- **Runtime**: ~3 minutes (18 datasets; 19 originally, before GSE294496 was dropped 2026-12-02 — wrong species)
 - **Memory**: <2 GB
 
 ---
