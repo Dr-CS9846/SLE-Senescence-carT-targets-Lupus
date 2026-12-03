@@ -296,3 +296,23 @@ GSE182825, GSE139358, GSE32591, GSE65391, GSE108497) went from 189 to 80 added w
 donor-aware permutation-test sentence went from 30 to 16 words. Saved 123 words with no change in
 content. Main body (Introduction through Conclusion) is now 3,670 words against the journal's
 4,000-word limit (330 words of headroom).
+
+**Updated 2026-12-03 (tenth pass, Step 8 - reviewer response document sync):** the Dec 2 reviewer
+response document ("2. Reviewers Response ... - annotated_Dec 2, 2026.docx") had drifted out of
+sync with the manuscript: its three response tables (Editor/Reviewer 1/Reviewer 2, 19 points
+total) still cited stale dataset counts (28, 5,314 samples, "9 of 11", "28-dataset inventory",
+CD38 blood r=0.35), and its own Editor-response #3 falsely claimed a signed statistician
+confirmation letter already "accompanies this submission" (it doesn't -- the review is
+commissioned but not yet complete). Corrected all of these to current figures (27 datasets, "8 of
+10", CD38 blood r=0.38, etc.) and rewrote the statistician-letter claim to state plainly that the
+review is in progress and the letter will follow once complete. The document's embedded "Annexure"
+(a full copy of the manuscript, used for its cross-reference bookmarks) was entirely stale --
+pre-dedup, pre-Dec-3 text with the same "28/5,314" totals and the typos already fixed in the live
+manuscript. Replaced the embedded Annexure wholesale with the current, fully-corrected manuscript
+content (verified: 27 paragraphs of front matter + 194 manuscript paragraphs = 227 total; 5 response
+tables + 7 manuscript tables = 12 total; embedded Table S2 n-sum recomputed at 5,719; zero stale
+numbers or typos remain). Comment-reference markup (not the comment text itself, which lives in a
+separate document part) was stripped from the copied content to avoid dangling comment IDs that
+would not resolve in this document's own comments part -- the highlighting is preserved, only the
+comment bubbles are not duplicated into this file (they remain intact in the actual manuscript
+file).
