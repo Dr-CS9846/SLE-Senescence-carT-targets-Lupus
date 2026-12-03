@@ -287,3 +287,12 @@ reference). Replaced with the original source: Holm S. A simple sequentially rej
 test procedure. Scand J Stat. 1979;6(2):65-70. Spot-checked all other 28 references against the
 sentences citing them (CD38/NAD biology, CD19 CAR-T autoimmune case reports, antigen-escape
 mechanisms, batch-correction methods) — all topically match; [24] was the only mismatch found.
+
+**Updated 2026-12-03 (ninth pass, word-count trim):** per request, trimmed the two largest additions
+made during this revision down to bare-minimum wording, cutting justification-clause padding
+("confirmed from the raw file's own column headers", "cross-checking ... found", etc.) while
+keeping every number and claim: the donor/sample-structure note (paragraph with GSE200306,
+GSE182825, GSE139358, GSE32591, GSE65391, GSE108497) went from 189 to 80 added words, and the
+donor-aware permutation-test sentence went from 30 to 16 words. Saved 123 words with no change in
+content. Main body (Introduction through Conclusion) is now 3,670 words against the journal's
+4,000-word limit (330 words of headroom).
