@@ -316,3 +316,10 @@ separate document part) was stripped from the copied content to avoid dangling c
 would not resolve in this document's own comments part -- the highlighting is preserved, only the
 comment bubbles are not duplicated into this file (they remain intact in the actual manuscript
 file).
+
+## Pass (2026-12-04): Reconciled Table 2 vs. Table S2 Phase-1 count mismatch
+Table 2 (PRISMA guideline counts) said "19 datasets (2,917 samples/cells)" for Phase 1, but
+Table S2's own Phase-1 row list sums to 18 datasets / 3,322 samples, matching the Methods text.
+Table 2 corrected to "18 (3,322 samples/cells)" in the live manuscript (highlighted, commented).
+Total across both phases (27 datasets, 5,719 samples) was already correct and is unchanged.
+Figure 1 (PRISMA flow diagram) is being rebuilt from these corrected numbers as a Mermaid diagram.
